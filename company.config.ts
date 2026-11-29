@@ -382,7 +382,7 @@ export const STAFF_LIST: StaffEntry[] = [
     task: "방문 기관 · 인터뷰 대상자 추천",
     colors: ["#5a3450", "#f4f7fb", "#3b5b92"],
     thoughts: ["연구 주제랑 딱 맞는 기관 찾는 중.", "인터뷰 후보 3명 추려볼게요."] },
-  { dept: "lab", rank: "member", name: "서혜원", gender: "f", role: "🎮 재난교육 게임 시나리오 전담",
+  { dept: "lab", rank: "member", name: "서혜원", gender: "f", role: "🎮 재난교육 게임 시나리오 전담 · 매주 월 2건 보고",
     task: "게임 시나리오 제작 — 대표 지시 시 틀에 맞춰 작성 (틀·지시사항 공유 대기)",
     colors: ["#7a453c", "#b8c7e3", "#f3e7bd"],
     thoughts: ["시나리오 틀 오면 바로 시작할 수 있게 준비 중.", "재난 상황별로 플레이어 선택지를 어떻게 나눌까?", "교육 포인트가 게임 흐름에 자연스럽게 녹아야 해요."] },
