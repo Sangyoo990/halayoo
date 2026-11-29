@@ -208,7 +208,7 @@ export async function publish(report: DayReport, extras: PublishExtras = { today
     if (readFailed.jobs) lines.push("- ⚠️ 공고 목록을 읽지 못해 확인 못 함");
     else lines.push(
       ...(todayJobs.length
-        ? todayJobs.slice(0, 15).map((r) => `- ${link(str(r["공고명"]) || "(제목 없음)", str(r["링크"]) || str(r.url))} — ${md(str(r["기업·기관"]))} (${md(str(r["구분"]))})`)
+        ? todayJobs.slice(0, 15).map((r) => `- ${link(str(r["공고명"]) || "(제목 없음)", str(r["링크"]) || str(r.url))} — ${md(str(r["기업·기관"]))} (${md(str(r["상장"]) || str(r["구분"]))})`)
         : ["- 없음"]),
     );
     lines.push("", "## ⏰ 마감 임박 (3일 이내)");

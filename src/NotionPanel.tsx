@@ -38,6 +38,12 @@ const viewInput = (viewUrl: string) => ({ mode: "view", view_url: viewUrl, page_
 const byDateDesc = (name: string) => (a: Row, b: Row) =>
   isoOf(b, name).localeCompare(isoOf(a, name)) || text(b.createdTime).localeCompare(text(a.createdTime));
 
+const LISTING = ["코스피", "코스닥", "대기업 비상장", "공공기관", "외국계", "기타 비상장"];
+const listingRank = (r: Row) => {
+  const i = LISTING.indexOf(text(r["상장"]));
+  return i < 0 ? LISTING.length : i;
+};
+
 const SECTIONS = [
   {
     key: "approvals",
@@ -53,9 +59,10 @@ const SECTIONS = [
     title: "🎯 최근 수집 공고",
     empty: "아직 수집된 공고가 없어요. 매일 아침 공고 수집이 끝나면 여기 쌓여요.",
     input: viewInput(NOTION.databases.jobs.view),
-    pick: (rows: Row[]) => [...rows].sort(byDateDesc("수집일")),
+    pick: (rows: Row[]) =>
+      [...rows].sort((a, b) => isoOf(b, "수집일").localeCompare(isoOf(a, "수집일")) || listingRank(a) - listingRank(b) || byDateDesc("수집일")(a, b)),
     titleKey: "공고명",
-    meta: (r: Row) => [text(r["기업·기관"]), text(r["구분"]), deadline(dateOf(r, "마감일")), text(r["상태"])],
+    meta: (r: Row) => [text(r["기업·기관"]), text(r["상장"]) || text(r["구분"]), deadline(dateOf(r, "마감일")), text(r["상태"])],
     link: "링크",
   },
   {
