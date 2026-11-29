@@ -320,7 +320,7 @@ export const STAFF_LIST: StaffEntry[] = [
     task: "대기업·중견 인사·총무·대관·대외협력 공고 수집",
     colors: ["#2c2638", "#dbe3f0", "#1e3a6e"],
     thoughts: ["인턴 공고랑 재무 직무는 빼고요.", "중견기업 기준 다시 확인."] },
-  { dept: "career", rank: "member", name: "김시은", gender: "f", role: "경험 정리 · 스펙 점검",
+  { dept: "career", rank: "member", name: "김시은", gender: "f", role: "📨 지원 원서·면접 준비 전담 (평소 팀 보조)",
     task: "경험 정리 검토 · 수정 제안 · 가산점 점검",
     colors: ["#33304a", "#cfe9de", "#1e3a6e"],
     thoughts: ["이 경험은 숫자로 보여주면 좋겠어요.", "보충하면 좋을 자격증 체크 중."] },

@@ -24,5 +24,6 @@ export const NOTION = {
     orders: { url: "https://app.notion.com/p/42301b1dbf7c8193a19fe3ff63b258ec", dataSource: "42301b1d-bf7c-815e-a502-000b77b817da", view: "https://app.notion.com/p/42301b1dbf7c8193a19fe3ff63b258ec?v=42301b1dbf7c819c8bfd000c5b029e9f" },
     /** 📅 대표 일정 — 비서 채팅창에서 말한 일정. 당일 07:51 알림 · 전날 17:27 미리보기 */
     schedule: { url: "https://app.notion.com/p/42301b1dbf7c8130bd22d2e65acff9e6", dataSource: "42301b1d-bf7c-8186-a231-000b79582992", view: "https://app.notion.com/p/42301b1dbf7c8130bd22d2e65acff9e6?v=42301b1dbf7c81e684ef000c11375055" },
+    applications: { url: "https://app.notion.com/p/42701b1dbf7c8120a15adde162b2cf56", dataSource: "42701b1d-bf7c-81ad-b404-000b968f508c", view: "https://app.notion.com/p/42701b1dbf7c8120a15adde162b2cf56?v=42701b1dbf7c81d9b6ec000c281ea222" },
   },
 } as const;
