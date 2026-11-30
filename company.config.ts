@@ -1,5 +1,5 @@
 // ============================================================
-//  team 상유 — 회사 설정 (여기 한 파일만 고치면 됩니다)
+//  Cork Inc. — 회사 설정 (여기 한 파일만 고치면 됩니다)
 // ============================================================
 //  회사 이름, 팀, 직원 이름·성격·색, 대표 결재 안건까지 전부 여기 있어요.
 //
@@ -67,21 +67,21 @@ function onDay(byDay: Record<number, string>, normal: string): string {
 /** 회사 기본 정보 */
 export const COMPANY = {
   /** 좌측 상단 헤더에 뜨는 회사 이름 */
-  name: "team 상유",
+  name: "Cork Inc.",
   /** 헤더 로고 배지에 들어갈 글자 1개 */
-  logoLetter: "상",
+  logoLetter: "C",
   /** 화면 상단 큰 제목 (앞부분) */
-  titlePrefix: "team",
+  titlePrefix: "Cork",
   /** 화면 상단 큰 제목 (강조되는 뒷부분) */
-  titleAccent: "상유 Office",
+  titleAccent: "Inc.",
   /** 브라우저 탭 제목 */
-  pageTitle: "team 상유 — Office",
+  pageTitle: "Cork Inc.",
   /** 검색·공유될 때 뜨는 설명 */
-  description: "취업준비·일반지원·국제동향·연구소모임 4개 팀이 함께 일하는 team 상유 오피스",
+  description: "취업준비·일반지원·국제동향·연구소모임 4개 팀이 함께 일하는 Cork Inc. 오피스",
   /** 창 상단 파일명 느낌의 라벨 */
-  windowLabel: "team_sangyu.exe — 대표실",
+  windowLabel: "cork_inc.exe — 대표실",
   /** 일일 브리핑 제목에 들어갈 이름 */
-  reportName: "team 상유",
+  reportName: "Cork Inc.",
   /** 출근 시각 (시) */
   startHour: 9,
   /** 시계에 표시할 도시 */
