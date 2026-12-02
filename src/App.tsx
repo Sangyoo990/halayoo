@@ -31,6 +31,7 @@ import {
 } from "../company.config";
 import SchedulePanel from "./SchedulePanel";
 import NotionPanel from "./NotionPanel";
+import { NOTION } from "../notion.config";
 import FilePanel from "./FilePanel";
 import SecretaryChat from "./SecretaryChat";
 import DevChat from "./DevChat";
@@ -352,10 +353,23 @@ function LiveView({
           </h1>
           <p>출근하고, 자리에서 일하고, 회의실에 모여 회의하고, 대표실로 보고하러 갑니다.</p>
         </div>
-        <div className="live-clock">
-          <span>{COMPANY.city}</span>
-          <b>{snap.clock}</b>
-          <small>{snap.phase}</small>
+        <div className="hero-right">
+          <div className="live-clock">
+            <span>{COMPANY.city}</span>
+            <b>{snap.clock}</b>
+            <small>{snap.phase}</small>
+          </div>
+          <a
+            className="notion-jump"
+            href={NOTION.databases.approvals.view}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Notion ✅ 대표 결재함을 새 창에서 열어요 (결재 대기·보고 전체)"
+          >
+            <span aria-hidden="true">📋</span>
+            <b>결재·보고</b>
+            <small>Notion에서 열기 ↗</small>
+          </a>
         </div>
       </header>
 

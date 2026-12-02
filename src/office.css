@@ -734,3 +734,30 @@
 .live-col > #notion-jobs { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 240px; }
 .live-col > #notion-jobs .nt-body { flex: 1 1 auto; contain: size; overflow-y: auto; min-height: 190px; }
 .live-col > #notion-jobs .nt-list { max-height: none; }
+
+/* 시계 옆 — Notion 결재·보고 바로가기 */
+.hero-right { display: flex; align-items: stretch; gap: 10px; }
+.notion-jump {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 112px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 4px 4px 0 rgba(30, 58, 110, .25);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.notion-jump span { font-size: 20px; line-height: 1; }
+.notion-jump b { font-size: 14px; }
+.notion-jump small { font-size: 10px; color: var(--ink-soft); }
+.notion-jump:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 rgba(30, 58, 110, .35); }
+.notion-jump:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .hero-right { width: 100%; }
+  .hero-right > * { flex: 1; }
+}
