@@ -549,7 +549,7 @@ function LiveView({
                     )}
                   </div>
                 </section>
-                <NotionPanel compact only={["approvals"]} label="📋 notion.approvals — 결재 대기" />
+                <NotionPanel compact only={["approvals"]} label="📋 notion.approvals — 결재 대기 · 보고" />
               <FilePanel engine={engine} />
             </div>
           </div>

@@ -47,12 +47,20 @@ const listingRank = (r: Row) => {
 const SECTIONS = [
   {
     key: "approvals",
-    title: "✅ 결재 대기",
-    empty: "결재 대기 중인 안건이 없어요.",
+    title: "✅ 결재 대기 · 📄 최근 보고",
+    empty: "결재 대기·최근 보고가 없어요.",
     input: viewInput(NOTION.databases.approvals.view),
-    pick: (rows: Row[]) => rows.filter((r) => text(r["상태"]) === "결재 대기").sort(byDateDesc("날짜")),
+    pick: (rows: Row[]) => {
+      // 결재가 필요한 건 취업공고·국가별 기사 후보뿐 (12/2). 나머지는 "보고" — 최근 7일 것만 아래에 붙여 보여 준다.
+      const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+      const pending = rows.filter((r) => text(r["상태"]) === "결재 대기").sort(byDateDesc("날짜"));
+      const reports = rows
+        .filter((r) => text(r["상태"]) === "보고" && isoOf(r, "날짜") >= weekAgo)
+        .sort(byDateDesc("날짜"));
+      return [...pending, ...reports];
+    },
     titleKey: "안건",
-    meta: (r: Row) => [text(r["팀"]), dateOf(r, "날짜")],
+    meta: (r: Row) => [text(r["상태"]) === "보고" ? "📄 보고" : "✅ 결재", text(r["팀"]), dateOf(r, "날짜")],
   },
   {
     key: "jobs",
