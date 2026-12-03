@@ -3,7 +3,7 @@ import type { Company } from "./game/sim";
 import { attachmentText, runOrderNow, submitOrder, type Attachment } from "./game/report";
 
 /* 📎 파일 공유창 — 파일은 아티팩트 assets 에, 목록(이름·담당팀·메모)은 db "files" 컬렉션에 둔다.
-   지시를 함께 적으면 📮 대표 지시함에 첨부 정보와 같이 등록되고, ⚡ 바로 처리를 켜면 업무 루틴을 지금 돌린다. */
+   파일을 고른 뒤 지시 메시지를 쓰고 📨 전달을 누르면 📮 대표 지시함에 첨부 정보와 같이 등록되고, ⚡ 바로 처리를 켜면 업무 루틴을 지금 돌린다. */
 
 type Use = (n: string) => Promise<unknown>;
 type AssetsNs = {
@@ -28,6 +28,7 @@ const TEAMS = ["취업준비팀", "연구소모임팀", "국제동향보고서�
 const TEXT_TYPES: Record<string, string> = {
   csv: "text/csv", md: "text/markdown", markdown: "text/markdown", json: "application/json", txt: "text/plain",
 };
+const MAX_FILES = 5;
 const ACCEPT = ".pdf,.png,.jpg,.jpeg,.gif,.webp,.svg,.mp4,.webm,.csv,.md,.json,.txt";
 
 function contentType(file: File) {
@@ -69,6 +70,7 @@ export default function FilePanel({ engine }: { engine: Company }) {
   const [team, setTeam] = useState(TEAMS[0]);
   const [memo, setMemo] = useState("");
   const [now, setNow] = useState(false);
+  const [picked, setPicked] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -130,46 +132,72 @@ export default function FilePanel({ engine }: { engine: Company }) {
     };
   }, [db]);
 
-  const onPick = async (file: File | undefined) => {
-    if (!file || !assets || !db || busy) return;
+  const addPicked = (list: FileList | null) => {
+    if (!list?.length) return;
+    setPicked((prev) => {
+      const next = [...prev];
+      for (const f of Array.from(list)) {
+        if (!next.some((p) => p.name === f.name && p.size === f.size)) next.push(f);
+      }
+      return next.slice(0, MAX_FILES);
+    });
+    setMsg("");
+    if (inputRef.current) inputRef.current.value = "";
+  };
+
+  const send = async () => {
+    if (!picked.length || !assets || !db || busy) return;
     setBusy(true);
-    setMsg(`⏳ ${file.name} 올리는 중…`);
+    const order = memo.trim();
+    const atts: Attachment[] = [];
+    const failed: string[] = [];
     try {
-      const up = await assets.upload(file, { type: contentType(file) });
-      const order = memo.trim();
-      await db.collection("files").add({
-        name: file.name.slice(0, 200),
-        assetId: up.id,
-        type: up.contentType,
-        size: up.sizeBytes,
-        team,
-        memo: order.slice(0, 500),
-        date: seoulToday(),
-        createdAt: Date.now(),
-      });
-      setMemo("");
-      const att: Attachment = { name: file.name, id: up.id, type: up.contentType };
-      const text = `${order || `공유 파일 확인하고 정리해서 보고해줘: ${file.name}`}${attachmentText([att])}`;
-      setMsg(`✅ ${file.name} 공유 완료 · 📮 지시함 등록 중…`);
-      const r = await submitOrder(text, team);
-      if (!r.ok) {
-        setMsg(`✅ 파일은 공유됐어요. ⚠️ 지시함 등록 실패 — ${r.detail}`);
+      for (const [i, file] of picked.entries()) {
+        setMsg(`⏳ 올리는 중 (${i + 1}/${picked.length}) ${file.name}`);
+        try {
+          const up = await assets.upload(file, { type: contentType(file) });
+          await db.collection("files").add({
+            name: file.name.slice(0, 200),
+            assetId: up.id,
+            type: up.contentType,
+            size: up.sizeBytes,
+            team,
+            memo: order.slice(0, 500),
+            date: seoulToday(),
+            createdAt: Date.now(),
+          });
+          atts.push({ name: file.name, id: up.id, type: up.contentType });
+        } catch (err) {
+          failed.push(`${file.name}: ${uploadError((err as { code?: string })?.code)}`);
+        }
+      }
+      if (!atts.length) {
+        setMsg(`⚠️ 올리지 못했어요\n${failed.join("\n")}`);
         return;
       }
-      let line = `📎 ${file.name} 공유 + 📮 ${team} 지시 등록 완료 — 다음 업무 시간(08:41 / 17:27)에 처리해요.`;
+      const names = atts.map((a) => a.name).join(", ");
+      const text = `${order || `공유 파일 확인하고 정리해서 보고해줘: ${names}`}${attachmentText(atts)}`;
+      setPicked([]);
+      setMemo("");
+      setMsg(`✅ 파일 ${atts.length}개 공유 완료 · 📮 지시 전달 중…`);
+      const fail = failed.length ? `\n⚠️ 못 올린 파일 — ${failed.join(" / ")}` : "";
+      const r = await submitOrder(text, team);
+      if (!r.ok) {
+        setMsg(`✅ 파일은 공유됐어요. ⚠️ 지시 전달 실패 — ${r.detail}${fail}`);
+        return;
+      }
+      let line = `📨 ${team}에 파일 ${atts.length}개 + 지시 전달 완료 — 다음 업무 시간(08:41 / 17:27)에 처리해요.`;
       if (now) {
         const run = await runOrderNow(text, team, r.url);
         line = run.ok
-          ? `📎 ${file.name} 공유 + ⚡ ${team}에서 바로 처리 시작 (보통 10~30분)`
-          : `📎 ${file.name} 공유 + 📮 지시 등록 완료. ⚠️ ${run.detail}`;
+          ? `📨 ${team}에 파일 ${atts.length}개 + 지시 전달 · ⚡ 바로 처리 시작 (보통 10~30분)`
+          : `📨 ${team}에 파일 ${atts.length}개 + 지시 전달 완료. ⚠️ ${run.detail}`;
       }
-      setMsg(line);
-      engine.pushChat("staff", "파일 공유창", `${line}${r.url ? `\n${r.url}` : ""}`);
-    } catch (err) {
-      setMsg(`⚠️ ${uploadError((err as { code?: string })?.code)}`);
+      setMsg(line + fail);
+      const said = order ? `\n“${order.length > 80 ? `${order.slice(0, 80)}…` : order}”` : "";
+      engine.pushChat("staff", "파일 공유창", `${line}\n📎 ${names}${said}${r.url ? `\n${r.url}` : ""}`);
     } finally {
       setBusy(false);
-      if (inputRef.current) inputRef.current.value = "";
     }
   };
 
@@ -201,33 +229,62 @@ export default function FilePanel({ engine }: { engine: Company }) {
           </p>
         ) : (
           <>
-            <div className="file-form">
-              <select value={team} onChange={(e) => setTeam(e.target.value)} aria-label="담당팀">
-                {TEAMS.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-              <input
-                value={memo}
-                onChange={(e) => setMemo(e.target.value)}
-                placeholder="지시 (예: 이 PDF 심층 분석해줘)"
-                aria-label="파일과 함께 보낼 지시"
-              />
-            </div>
-            <label className="console-now">
-              <input type="checkbox" checked={now} onChange={(e) => setNow(e.target.checked)} />
-              ⚡ 바로 처리
-            </label>
             <label className={`file-drop ${busy ? "busy" : ""}`}>
               <input
                 ref={inputRef}
                 type="file"
+                multiple
                 accept={ACCEPT}
-                disabled={busy}
-                onChange={(e) => void onPick(e.target.files?.[0])}
+                disabled={busy || picked.length >= MAX_FILES}
+                onChange={(e) => addPicked(e.target.files)}
               />
-              {busy ? "올리는 중…" : "＋ 파일 선택해서 올리기 (PDF·이미지·CSV·MD·TXT, 20MB까지)"}
+              {picked.length ? "＋ 파일 더 고르기" : `① 파일 고르기 (PDF·이미지·CSV·MD·TXT, 20MB · ${MAX_FILES}개까지)`}
             </label>
+            {picked.length ? (
+              <ul className="file-picked">
+                {picked.map((f, i) => (
+                  <li key={`${f.name}-${f.size}`}>
+                    <span>📎 {f.name}</span>
+                    <small>{size(f.size)}</small>
+                    <button
+                      className="file-del"
+                      disabled={busy}
+                      onClick={() => setPicked((p) => p.filter((_, j) => j !== i))}
+                      aria-label={`${f.name} 빼기`}
+                    >
+                      ✕
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <div className="file-form">
+              <select value={team} onChange={(e) => setTeam(e.target.value)} aria-label="담당팀" disabled={busy}>
+                {TEAMS.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+              <label className="console-now">
+                <input type="checkbox" checked={now} onChange={(e) => setNow(e.target.checked)} />
+                ⚡ 바로 처리
+              </label>
+            </div>
+            <textarea
+              className="file-order"
+              value={memo}
+              onChange={(e) => setMemo(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) void send();
+              }}
+              rows={3}
+              maxLength={500}
+              disabled={busy}
+              placeholder={"② 지시 메시지 (예: 이 자료로 면접 예상 질문 10개 뽑아줘)\n비워 두면 '확인하고 정리해서 보고'로 전달돼요"}
+              aria-label="파일과 함께 보낼 지시"
+            />
+            <button className="file-send" disabled={busy || !picked.length} onClick={() => void send()}>
+              {busy ? "전달하는 중…" : picked.length ? `③ 📨 ${team}에 파일 ${picked.length}개 + 지시 전달` : "③ 📨 전달 (파일을 먼저 골라 주세요)"}
+            </button>
           </>
         )}
         {msg ? <p className="file-msg">{msg}</p> : null}

@@ -658,6 +658,18 @@
 .file-drop:hover { background: var(--pink); color: #fff; }
 .file-drop.busy { opacity: .6; cursor: progress; }
 .file-drop input { display: none; }
+.file-form { align-items: center; }
+.file-form .console-now { flex: none; }
+.file-form select { flex: 1; }
+.file-form .console-now input { padding: 0; border: 0; flex: none; }
+.file-picked { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.file-picked li { position: relative; display: flex; gap: 6px; align-items: baseline; padding: 5px 26px 5px 9px; border: 1.5px dashed var(--pink-line); border-radius: 8px; background: #fff; font-size: 12px; font-weight: 800; }
+.file-picked span { flex: 1; min-width: 0; word-break: break-all; }
+.file-picked small { font-size: 10px; color: var(--ink-faint); }
+.file-picked .file-del { top: 4px; }
+.file-order { width: 100%; box-sizing: border-box; resize: vertical; min-height: 64px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; font: inherit; font-size: 12px; line-height: 1.5; background: #fff; color: var(--ink); }
+.file-send { padding: 9px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--pink-deep); color: #fff; font: inherit; font-size: 12px; font-weight: 900; cursor: pointer; }
+.file-send:disabled { background: #fff; color: var(--ink-faint); cursor: not-allowed; }
 .file-msg { margin: 0; font-size: 12px; line-height: 1.5; white-space: pre-line; word-break: keep-all; }
 .file-note { margin: 0; font-size: 12px; color: var(--ink-soft); }
 .file-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; max-height: 220px; overflow-y: auto; }
