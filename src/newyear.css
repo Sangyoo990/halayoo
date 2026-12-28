@@ -1,0 +1,168 @@
+/* 🎉 연말연시 테마 (미드나잇 네이비 + 샴페인 골드) — 시즌이 끝나면 main.tsx 의 import 한 줄만 지우면 원래(화이트·네이비)로 돌아간다 */
+
+:root {
+  --pink: #b8862b;        /* 메인: 샴페인 골드 */
+  --pink-deep: #16213e;   /* 미드나잇 네이비 */
+  --pink-bg: #f7f3ea;     /* 아이보리 */
+  --pink-line: #e6dcc6;
+  --ink: #1a1f33;         /* 잉크: 짙은 남색 */
+  --ink-soft: #565d78;
+  --ink-faint: #9a9fb3;
+  --lav: #4a5a8c;         /* 보조: 인디고 */
+  --mint: #e9e4f5;
+  --yellow: #f3d98b;      /* 연골드 */
+  --win: #fffdf8;
+  --shadow: 6px 6px 0 rgba(22, 33, 62, 0.28);
+  --ny-gold: #c9982f;
+  --ny-gold-light: #f1d27a;
+  --ny-navy: #16213e;
+  --ny-night: #0d1428;
+  --ny-rose: #d9546b;
+  --ny-silver: #cfd6e6;
+}
+
+/* 배경: 아이보리 + 은은한 금박 점 */
+html, body { background-color: var(--pink-bg); }
+body {
+  background-image:
+    radial-gradient(rgba(201, 152, 47, .22) 1.3px, transparent 1.4px),
+    radial-gradient(rgba(22, 33, 62, .10) 1.1px, transparent 1.2px);
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* 천천히 내려오는 금·은 색종이 — 클릭은 통과 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 2px at 30px 40px, rgba(201, 152, 47, .9), transparent),
+    radial-gradient(2.5px 2.5px at 90px 140px, rgba(217, 84, 107, .7), transparent),
+    radial-gradient(2px 3px at 170px 60px, rgba(241, 210, 122, .95), transparent),
+    radial-gradient(2px 2px at 240px 190px, rgba(120, 135, 180, .8), transparent),
+    radial-gradient(1.6px 1.6px at 40px 200px, rgba(201, 152, 47, .9), transparent),
+    radial-gradient(2px 2px at 280px 110px, rgba(255, 255, 255, .95), transparent);
+  background-size: 310px 240px;
+  filter: drop-shadow(0 0 1px rgba(26, 31, 51, .3));
+  opacity: .8;
+  animation: nyConfetti 18s linear infinite;
+}
+@keyframes nyConfetti {
+  from { background-position: 0 -240px; }
+  to { background-position: 30px 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; opacity: .45; }
+}
+
+::selection { background: var(--ny-gold); color: #fff; }
+button:focus-visible, a:focus-visible { outline-color: rgba(201, 152, 47, .55); }
+
+/* 창 제목줄: 네이비 → 인디고 + 금박 반짝이 */
+.win-bar {
+  position: relative;
+  padding-bottom: 12px;
+  background:
+    radial-gradient(circle, #f1d27a 0 1.6px, transparent 2.2px) 4px calc(100% - 2px) / 18px 6px repeat-x,
+    radial-gradient(circle, #ffffff 0 1.2px, transparent 1.8px) 13px calc(100% - 2px) / 18px 6px repeat-x,
+    linear-gradient(90deg, var(--ny-navy), #2b3a6b 60%, #5b4a86);
+  text-shadow: 0 1px rgba(0, 0, 0, .3);
+}
+.console-card .win-bar {
+  background:
+    radial-gradient(circle, #f1d27a 0 1.6px, transparent 2.2px) 4px calc(100% - 2px) / 18px 6px repeat-x,
+    linear-gradient(90deg, var(--ny-night), var(--ny-navy));
+}
+.sec-card .win-bar, .file-card .win-bar {
+  background:
+    radial-gradient(circle, #ffffff 0 1.4px, transparent 2px) 6px calc(100% - 2px) / 18px 6px repeat-x,
+    linear-gradient(90deg, #8a6420, var(--ny-gold) 55%, #d9b45a);
+}
+.win { border-color: var(--ink); }
+
+/* 머리말 */
+.live-hero .eyebrow::before, .hero .eyebrow::before { content: "🎉 HAPPY NEW YEAR 2027 · 근하신년 · "; color: var(--ny-gold); }
+.highlight { background: linear-gradient(transparent 60%, rgba(241, 210, 122, .65) 60%); }
+.live-clock { background: var(--ny-night); color: #f7f3ea; box-shadow: 4px 4px 0 rgba(201, 152, 47, .45); }
+.live-clock span { color: var(--ny-gold-light); }
+
+/* 어두운 패널: 밤하늘 + 불꽃놀이 */
+.world-frame { background: var(--ny-night); }
+.world-viewport {
+  background:
+    repeating-conic-gradient(from 0deg at 18% 22%, rgba(241, 210, 122, .32) 0 2deg, transparent 2deg 18deg),
+    repeating-conic-gradient(from 9deg at 82% 18%, rgba(217, 84, 107, .28) 0 2deg, transparent 2deg 20deg),
+    repeating-conic-gradient(from 4deg at 55% 85%, rgba(160, 180, 240, .22) 0 2deg, transparent 2deg 22deg),
+    radial-gradient(circle at 18% 22%, rgba(241, 210, 122, .25), transparent 14%),
+    radial-gradient(circle at 82% 18%, rgba(217, 84, 107, .22), transparent 13%),
+    radial-gradient(circle at 55% 85%, rgba(160, 180, 240, .18), transparent 12%),
+    var(--ny-night);
+}
+.pr-screen { background: var(--ny-night); }
+
+/* 사무실 바닥: 밝은 대리석 */
+.world-floor {
+  background-color: #f1eee6;
+  box-shadow: inset 0 0 90px rgba(22, 33, 62, .2);
+}
+
+/* 방 색 — 아이보리·연골드·연라벤더 */
+.rm { background: #fffdf8; }
+.rm-ceo { background: #fbf3e0; }
+.rm-meeting { background: #f2f1f8; }
+.rm-lounge { background: #f6f0e4; }
+.rm.working { background: #fff7e2; }
+.rm.done { background: #eef2fa; }
+.rm.approval { background: #fbf0e8; }
+.rm.blocked { background: #f2f1ee; }
+
+/* 가구 */
+.pr-ceo-desk { background: linear-gradient(#e9d3a8, #b99257); }
+.pr-sofa { background: linear-gradient(#3d4c80, #1f2a50); }
+.pr-cabinet { background: #ece5d6; }
+.pr-coffee { background: #f2ebdd; }
+.pr-rug { background: repeating-linear-gradient(45deg, #f3e3b8 0 8px, #dfe3f0 8px 16px); }
+/* 화분 → 금빛 리본 달린 화분 */
+.pr-plant {
+  background:
+    radial-gradient(circle at 50% 58%, #f1d27a 0 9%, #c9982f 10% 13%, transparent 14%),
+    linear-gradient(90deg, transparent 46%, rgba(201, 152, 47, .9) 46% 54%, transparent 54%),
+    linear-gradient(#4f9a68, #2c6b47);
+}
+
+/* 직원들 파티 모자 (네이비·골드 줄무늬 + 방울) */
+.p-hair::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 4px;
+  width: 9px;
+  height: 11px;
+  background:
+    radial-gradient(circle at 50% 10%, #f1d27a 0 16%, transparent 18%),
+    repeating-linear-gradient(-35deg, #c9982f 0 2px, #1f2a50 2px 4px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+.f-up .p-hair::before { bottom: 7px; }
+
+/* 채팅·카드 */
+.console-log { background: #f7f3ea; }
+.console-line.ceo { background: var(--ny-navy); }
+.console-line.ceo b, .console-line.ceo small { color: #f7f3ea; }
+.console-input button { background: var(--ny-gold); }
+.console-quick button:hover, .file-drop:hover { background: var(--ny-navy); color: #fff; }
+.lc.working { background: var(--ny-gold); }
+.approval-body.pending { background: linear-gradient(#fffdf8, #faf1dc); }
+.feed-list li.lav { background: #f0f1f8; }
+.speed-group button.skip { background: #f7f3ea; }
+.sec-upcoming li em { background: var(--yellow); }
+.dev-card .win-bar {
+  background:
+    radial-gradient(circle, #f1d27a 0 1.6px, transparent 2.2px) 4px calc(100% - 2px) / 18px 6px repeat-x,
+    linear-gradient(90deg, #5b4a86, var(--ny-navy));
+}
