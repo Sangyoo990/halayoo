@@ -382,7 +382,7 @@ export const STAFF_LIST: StaffEntry[] = [
     task: "보고서 수치·사례·출처 확인 · 빈 근거 보강",
     colors: ["#5a3450", "#f4f7fb", "#3b5b92"],
     thoughts: ["보고서 수치 출처 다시 확인 중.", "KOMSA 인터뷰 내용도 근거로 넣자."] },
-  { dept: "lab", rank: "member", name: "서혜원", gender: "f", role: "🎤 최종 발표문 작성 (시나리오 작업은 일시 중단)",
+  { dept: "lab", rank: "member", name: "서혜원", gender: "f", role: "🎤 최종 발표문 작성",
     task: "최종 발표 구성·대본 작성 — 새로 착수",
     colors: ["#7a453c", "#b8c7e3", "#f3e7bd"],
     thoughts: ["발표 흐름부터 잡자.", "중간발표에서 약했던 부분을 보강해야 해요.", "로블록스 버전 공개 타이밍도 넣자."] },
