@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible { outline-color: rgba(201, 152, 47, .55); 
 .win { border-color: var(--ink); }
 
 /* 머리말 */
-.live-hero .eyebrow::before, .hero .eyebrow::before { content: "🎉 HAPPY NEW YEAR 2027 · 근하신년 · "; color: var(--ny-gold); }
+.live-hero .eyebrow::before, .hero .eyebrow::before { content: "🎉 HAPPY NEW YEAR 2027 · "; color: var(--ny-gold); }
 .highlight { background: linear-gradient(transparent 60%, rgba(241, 210, 122, .65) 60%); }
 .live-clock { background: var(--ny-night); color: #f7f3ea; box-shadow: 4px 4px 0 rgba(201, 152, 47, .45); }
 .live-clock span { color: var(--ny-gold-light); }
